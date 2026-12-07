@@ -1,0 +1,14 @@
+{
+  "parameters": 24977449,
+  "shape": [
+    1,
+    5,
+    256,
+    256
+  ],
+  "seconds": 0.610931499992148,
+  "device": "cpu",
+  "batch": 1,
+  "initialization": "random",
+  "prior": "uniform class prior; zero scattering strength"
+}
