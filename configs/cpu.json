@@ -1,0 +1,7 @@
+{
+  "model": {"num_classes": 3, "backbone": "demo", "channels": 16, "heads": 2, "state_dim": 8, "query_chunk": 128, "checkpoint_attention": false},
+  "classes": ["water", "vegetation", "built_area"],
+  "input": {},
+  "scattering": {"max_points": 64, "max_samples": 512, "components": 2},
+  "training": {"max_iters": 20, "batch_size": 2, "size": 64, "lr": 0.001, "min_lr": 0.0001, "weight_decay": 0.0, "warmup_iters": 2, "schedule": "poly", "power": 0.9, "grad_clip": 1.0, "amp": false, "loss_alpha": 0.5, "seed": 42}
+}
