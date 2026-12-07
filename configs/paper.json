@@ -1,0 +1,7 @@
+{
+  "model": {"num_classes": 5, "backbone": "small", "channels": 64, "heads": 4, "state_dim": 32, "reduction": 16, "query_chunk": 128, "diffusion_steps": 1, "noise_alpha": 0.5, "noise_beta": 5.0, "checkpoint_attention": true},
+  "classes": ["background", "water", "road", "building", "vegetation"],
+  "input": {"scale": null, "offset": 0.0, "bands": null, "layout": "hwc"},
+  "scattering": {"scales": [1.0, 2.0, 3.0], "harris_k": 0.05, "epsilon": 0.08, "min_points": 3, "components": 2, "max_points": 384, "max_samples": 4096},
+  "training": {"max_iters": 160000, "batch_size": 4, "size": 256, "lr": 0.00006, "min_lr": 0.000001, "weight_decay": 0.01, "warmup_iters": 1500, "schedule": "poly", "power": 0.9, "grad_clip": 1.0, "amp": true, "loss_alpha": 0.5, "seed": 42}
+}
