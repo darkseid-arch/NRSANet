@@ -1,0 +1,29 @@
+{
+  "commands": {
+    "train": [
+      "run.py",
+      "train",
+      "--config",
+      "{root}/gpu_config.json"
+    ],
+    "validate": [
+      "run.py",
+      "evaluate",
+      "--size",
+      "256"
+    ],
+    "predict": [
+      "run.py",
+      "predict",
+      "--size",
+      "256"
+    ]
+  },
+  "batch": 2,
+  "size": 256,
+  "repository": "NRSANet",
+  "status": "Static review only; GPU/model execution was not performed for this update.",
+  "default_device": "cuda:0",
+  "precision_default": "fp32",
+  "full_model": true
+}

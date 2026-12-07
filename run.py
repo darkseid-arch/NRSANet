@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from gpu_runtime import Precision, floats, require_device
 
 from nrsanet import ModelConfig, NRSANet
 from nrsanet.checkpoint import atomic_save, capture_rng, load_model, restore_rng, seed_everything
@@ -60,12 +61,14 @@ class BatchStream:
 def train(args):
     config = read_json(args.config)
     cfg, options = ModelConfig(**config["model"]), config["training"]
+    if getattr(args, "batch_size", None) is not None:options["batch_size"] = args.batch_size
+    if getattr(args, "no_amp", False):options["amp"] = False
     maximum = options.get("max_iters", 160000) if args.iters is None else args.iters
     if maximum < 1 or options.get("batch_size", 4) < 1 or args.val_interval < 1:
         raise ValueError("Iteration counts and batch size must be positive")
     if not 0 <= options.get("warmup_iters", 1500) < maximum:
         raise ValueError("warmup_iters must be smaller than max_iters")
-    device = torch.device(args.device)
+    device = require_device(args.device)
     seed_everything(options.get("seed", 42))
     stats = read_json(args.statistics)
     spec = InputSpec(**config.get("input", {})); scatter = ScatteringConfig(**config.get("scattering", {}))
@@ -162,6 +165,7 @@ def main():
     p = sub.add_parser("train"); p.add_argument("--config", default=str(Path(__file__).parent/"configs/paper.json"))
     for name in ("train", "val", "statistics"): p.add_argument("--"+name, required=True)
     p.add_argument("--output", default="runs/nrsanet"); p.add_argument("--resume"); p.add_argument("--encoder-weights")
+    p.add_argument("--batch-size", type=int); p.add_argument("--no-amp", action="store_true")
     p.add_argument("--iters", type=int); p.add_argument("--val-interval", type=int, default=1000)
     for name in ("predict", "evaluate"):
         q = sub.add_parser(name); q.add_argument("--checkpoint", required=True)

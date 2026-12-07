@@ -37,6 +37,10 @@ A prepared [offline demo](demo.html) is included. Download it and open it locall
 
 Global attention uses all spatial keys; query chunking changes memory use without restricting its neighborhood. The state-space implementation evaluates a stable linear recurrence through causal FFT convolution; it is not a selective Mamba layer. Scattering templates are fitted from training labels once. Prediction requires only an image and saved templates.
 
+## GPU training and validation
+
+See [GPU.md](GPU.md) for CUDA wheel installation, device diagnostics, dataset requirements, smaller-batch starting profiles, training/validation commands and memory troubleshooting. The shared entry points are `python gpu.py doctor`, `python gpu.py train ...` and `python gpu.py validate ...`. This GPU update was statically reviewed; no local model training or GPU execution was performed.
+
 ## Installation
 
 Use Python 3.10+ and a matching PyTorch/TorchVision pair. Completed local checks used Python 3.12.16, PyTorch 2.5.1+cpu, TorchVision 0.20.1+cpu and NumPy 2.2.6.
