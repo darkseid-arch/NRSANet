@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated NRSANet paper."
+title: "NRSANet: Noise-Resilient With Scattering-Aware Network for SAR Image Semantic Segmentation"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhen
+  - family-names: Li
+    given-names: Jiayuan
+  - family-names: Xu
+    given-names: Nan
+  - family-names: You
+    given-names: Zhuhong
+preferred-citation:
+  type: article
+  title: "Noise-Resilient With Scattering-Aware Network for SAR Image Semantic Segmentation"
+  authors:
+    - family-names: Wang
+      given-names: Zhen
+    - family-names: Li
+      given-names: Jiayuan
+    - family-names: Xu
+      given-names: Nan
+    - family-names: You
+      given-names: Zhuhong
+  journal: IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing
+  volume: "18"
+  start: "22706"
+  end: "22725"
+  year: 2025
+  doi: 10.1109/JSTARS.2025.3600810
